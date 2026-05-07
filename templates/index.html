@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetFingerprint — Network Behavior Profiler</title>
+  <meta name="description" content="Capture live network traffic, extract features, and generate a unique behavioral fingerprint for any website." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+ 
+  <link rel="stylesheet" href="/static/style.css" />
+
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header>
+  <div class="logo-icon">⬡</div>
+  <div class="logo-text">
+    <h1>Net<span>Fingerprint</span></h1>
+    <p>Network Behavior Profiler &amp; Analyzer</p>
+  </div>
+  <div class="header-status">
+    <div class="status-dot"></div>
+    <span>API READY</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<main>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="single">Single Analysis</button>
+    <button class="tab-btn" data-tab="compare">Compare Sites</button>
+  </div>
+
+  <!-- ─── SINGLE ANALYSIS TAB ─── -->
+  <div class="tab-panel active" id="tab-single">
+
+    <div class="input-card">
+      <label class="input-label" for="urlInput">Target URL</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="urlInput"
+          class="url-input"
+          placeholder="https://example.com"
+          autocomplete="off"
+        />
+        <button class="btn-primary" id="analyzeBtn" onclick="startAnalysis()">
+          ▶ Analyze
+        </button>
+      </div>
+      <div class="input-error" id="urlError">⚠ Must start with http:// or https:// and have a valid domain</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label">
+        <span id="progressMsg">Initializing...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-steps" id="progressSteps">
+        <span class="step-pill" data-step="capture">📡 Capturing</span>
+        <span class="step-pill" data-step="extract">🔍 Extracting</span>
+        <span class="step-pill" data-step="classify">🧠 Classifying</span>
+        <span class="step-pill" data-step="render">📊 Rendering</span>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" id="singleError"></div>
+
+    <!-- Results -->
+    <div id="results"></div>
+
+  </div>
+
+  <!-- ─── COMPARE TAB ─── -->
+  <div class="tab-panel" id="tab-compare">
+
+    <div class="input-card">
+      <div class="compare-inputs">
+        <div>
+          <label class="input-label" for="urlA">Site A</label>
+          <input type="text" id="urlA" class="url-input" placeholder="https://site-a.com" />
+          <div class="input-error" id="urlAError">⚠ Invalid URL</div>
+        </div>
+        <div>
+          <label class="input-label" for="urlB">Site B</label>
+          <input type="text" id="urlB" class="url-input" placeholder="https://site-b.com" />
+          <div class="input-error" id="urlBError">⚠ Invalid URL</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="compareBtn" onclick="startCompare()" style="width:100%">
+        ⇄ Compare Both Sites
+      </button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="compareProgressWrap">
+      <div class="progress-label">
+        <span id="compareProgressMsg">Initializing...</span>
+        <span id="compareProgressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="compareProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" id="compareError"></div>
+
+    <!-- Compare Results -->
+    <div id="compareResults"></div>
+
+  </div>
+
+</main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
